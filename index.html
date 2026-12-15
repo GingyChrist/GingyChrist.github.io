@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex | Game Design Portfolio</title>
+<meta name="description" content="Portfolio of Alex, a game design student at Birmingham City University working in Unity and Unreal Engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0418; --panel:#170a2e; --ink:#efe9ff; --muted:#b2a6d6;
+  --pink:#ff2d9b; --cyan:#27f0ff; --amber:#ffb23e; --line:#3a1f6b;
+  --head:"Orbitron",system-ui,sans-serif; --body:"Exo 2",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--amber)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,4,24,.92);border-bottom:2px solid var(--pink);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.nav strong{font:800 1.15rem var(--head);color:var(--cyan);text-shadow:0 0 10px rgba(39,240,255,.6)}
+.nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:.25rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--pink);color:#fff}
+
+/* hero: synthwave sun + perspective grid */
+.hero{position:relative;overflow:hidden;border-bottom:2px solid var(--cyan);
+  background:linear-gradient(#0b0418 0%,#2b0a54 55%,#6a1466 78%,#ff2d9b 100%)}
+.hero::before{content:"";position:absolute;left:50%;bottom:28%;width:min(420px,70vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(#ffd23e,#ff7a3e 55%,#ff2d9b);
+  -webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px);
+  opacity:.9}
+.grid{position:absolute;left:0;right:0;bottom:0;height:28%;background:#0b0418;overflow:hidden;border-top:2px solid var(--cyan)}
+.grid::before{content:"";position:absolute;inset:-100% -50% 0;
+  background:
+    repeating-linear-gradient(90deg,rgba(39,240,255,.75) 0 2px,transparent 2px 70px),
+    repeating-linear-gradient(0deg,rgba(255,45,155,.75) 0 2px,transparent 2px 40px);
+  transform:perspective(260px) rotateX(62deg);transform-origin:center bottom;animation:drift 3s linear infinite}
+@keyframes drift{to{background-position:0 40px,0 40px}}
+@media (prefers-reduced-motion:reduce){.grid::before{animation:none}html{scroll-behavior:auto}}
+.hero .wrap{position:relative;padding-top:6rem;padding-bottom:12rem}
+.hero h1{font-size:clamp(3.5rem,13vw,8rem);font-weight:800;letter-spacing:.02em;color:#fff;
+  text-shadow:3px 3px 0 var(--pink),-3px -3px 0 var(--cyan),0 0 30px rgba(255,45,155,.6)}
+.hero p.role{font:600 clamp(1.1rem,3vw,1.5rem) var(--head);margin:1rem 0 2rem;max-width:28ch;color:#fff;text-shadow:0 0 12px #000}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.65rem 1.25rem;font:700 .95rem var(--head);text-decoration:none;color:var(--bg);background:var(--cyan);border:2px solid var(--cyan);
+  box-shadow:0 0 16px rgba(39,240,255,.55);transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--cyan)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 16px rgba(255,45,155,.55)}
+.btn.pink:hover{background:transparent;color:var(--pink)}
+.btn.ghost{background:rgba(11,4,24,.6);color:var(--ink);border-color:var(--ink);box-shadow:none}
+.btn.soon{background:transparent;color:var(--muted);border:2px dashed var(--line);box-shadow:none;cursor:default}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+
+section{padding:4.5rem 0}
+section h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1.5rem;color:#fff;text-shadow:0 0 14px rgba(255,45,155,.7)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:start}
+.about p{margin:0;font-size:1.2rem;max-width:62ch}
+.facts{background:var(--panel);border:2px solid var(--pink);padding:1.5rem;box-shadow:0 0 22px rgba(255,45,155,.3)}
+.facts h3{font-size:1rem;margin-bottom:.75rem;color:var(--amber)}
+.facts ul{margin:0;padding-left:1.1rem}
+.facts li+li{margin-top:.35rem}
+
+/* tools */
+.tools{background:var(--panel);border-block:1px solid var(--line)}
+.tools p{max-width:62ch;margin:0 0 2rem}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.tool{border:2px solid var(--cyan);padding:1.1rem 1.25rem;box-shadow:inset 0 0 16px rgba(39,240,255,.15)}
+.tool h3{font-size:1.1rem;margin-bottom:.25rem;color:var(--cyan)}
+.tool span{color:var(--muted);font-size:.95rem}
+
+/* projects */
+.project{background:var(--panel);border:2px solid var(--line);margin-bottom:3rem}
+.project>header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline;padding:1.1rem 1.5rem;border-bottom:2px solid var(--pink);background:linear-gradient(90deg,#2a0c52,#170a2e)}
+.project h3{font-size:1.5rem;color:#fff}
+.tag{font-weight:700;color:var(--amber)}
+.body{padding:1.5rem}
+.body p{margin:0 0 1.1rem;max-width:68ch}
+.focus{border-left:4px solid var(--amber);background:rgba(255,178,62,.08);padding:.9rem 1.1rem;margin:0 0 1.5rem;max-width:68ch}
+.focus strong{color:var(--amber)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin:1.5rem 0}
+.shot{margin:0;position:relative}
+.shot .frame{background:#000;border:1px solid var(--cyan);display:grid;place-items:center;overflow:hidden;position:relative;min-height:120px}
+.shot img{width:100%;height:auto;display:block;image-rendering:pixelated}
+
+.shot.missing img{display:none}
+.shot.missing .frame{aspect-ratio:16/9}
+.shot.missing .frame::after{content:"Add screenshot: " attr(data-file);padding:1rem;text-align:center;color:var(--muted);
+  background:repeating-linear-gradient(45deg,#1c0e38 0 12px,#150a2c 12px 24px);position:absolute;inset:0;display:grid;place-items:center}
+.shot figcaption{font-size:.92rem;color:var(--muted);margin-top:.5rem}
+.body ul{margin:0 0 1.25rem;padding-left:1.2rem;max-width:68ch}
+.body li+li{margin-top:.3rem}
+.video{margin:1.5rem 0}
+.video video{width:100%;max-width:760px;display:block;background:#000;border:1px solid var(--cyan)}
+.video figcaption{font-size:.92rem;color:var(--muted);margin-top:.5rem}
+.meta{display:flex;gap:2rem;flex-wrap:wrap;margin:0 0 1.5rem;font-size:.95rem}
+.meta dt{font-weight:700;color:var(--pink)}
+.meta dd{margin:0}
+
+footer{background:#06020f;border-top:2px solid var(--pink);padding:4rem 0}
+footer h2{margin-bottom:1rem}
+footer p{margin:0 0 1.5rem;max-width:50ch}
+.small{margin-top:3rem;font-size:.9rem;color:var(--muted)}
+
+@media (max-width:760px){
+  .about{grid-template-columns:1fr;gap:2rem}
+  section{padding:3.25rem 0}
+  .hero .wrap{padding-bottom:10rem}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>ALEX</strong>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#work">My games</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Alex</h1>
+      <p class="role">Game design student at Birmingham City University</p>
+      <div class="btns">
+        <a class="btn" href="#work">Play my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="grid" aria-hidden="true"></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About me</h2>
+        <p>Hello, I'm Alex. I am currently a game design student at Birmingham City University, where over the course of 3 years so far I have made a range of games including a 2d platformer, a top-down arcade-style tank game, and a third person 3d puzzle game as well as more. I have played video games since I can remember and also enjoy playing and watching football</p>
+      </div>
+      <aside class="facts" aria-label="Quick facts">
+        <h3>AT A GLANCE</h3>
+        <ul>
+          <li>Birmingham City University</li>
+          <li>3 years of game design study</li>
+          <li>Unity and Unreal Engine</li>
+          <li>C# in Visual Studio</li>
+          <li>Plays games, watches football</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tools" class="tools">
+    <div class="wrap">
+      <h2>How I make games</h2>
+      <p>I work in both Unity and Unreal Engine, and I write game code in C# using Visual Studio.</p>
+      <div class="toolgrid">
+        <div class="tool"><h3>Unity</h3><span>Game engine</span></div>
+        <div class="tool"><h3>Unreal Engine</h3><span>Game engine</span></div>
+        <div class="tool"><h3>C#</h3><span>Programming language</span></div>
+        <div class="tool"><h3>Visual Studio</h3><span>Code editor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>My games</h2>
+
+      <!-- OBSIDIAN VEIL -->
+      <article class="project">
+        <header>
+          <h3>Obsidian Veil</h3>
+          <span class="tag">2D Platformer · Unity</span>
+        </header>
+        <div class="body">
+          <p>Obsidian Veil is a 2D platformer set in a dark world where the only light comes from a torch on the player's waist. Platforms and enemies are hard to see until they are close, so players have to plan each move instead of jumping around aimlessly.</p>
+          <div class="focus"><strong>Design focus:</strong> I experimented with limited visibility as a way to slow players down and make them think about their movement.</div>
+          <p>This was the first game I made in my foundation year, so my lecturer supported me and provided templates for the basic movement. I wrote all the other code myself, with help from YouTube tutorials.</p>
+          <div class="shots">
+            <figure class="shot" data-file="images/obsidian-veil-1.png">
+              <div class="frame" data-file="images/obsidian-veil-1.png"><img class="pixel" src="images/obsidian-veil-1.png" alt="Obsidian Veil: a player with a torch lighting a small area of a dark cave" onerror="this.closest('.shot').classList.add('missing')"></div>
+              <figcaption>The torch lights only the area around the player.</figcaption>
+            </figure>
+            <figure class="shot" data-file="images/obsidian-veil-code.png">
+              <div class="frame" data-file="images/obsidian-veil-code.png"><img src="images/obsidian-veil-code.png" alt="C# enemy state machine code with idle, chase, stunned and dead states" onerror="this.closest('.shot').classList.add('missing')"></div>
+              <figcaption>Enemy code: a state machine for idle, chase, stunned and dead.</figcaption>
+            </figure>
+          </div>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Designer and programmer</dd></div>
+            <div><dt>Year</dt><dd>Foundation year</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- TANK GAME -->
+      <article class="project">
+        <header>
+          <h3>Top-Down Tank Game</h3>
+          <span class="tag">Arcade shooter · Unity</span>
+        </header>
+        <div class="body">
+          <p>A classic top-down tank vs. tank game where you fight enemy computer-controlled tanks. I planned player vs. player gameplay but never introduced it. The game has three levels, plus an endless wave mode where enemies keep spawning faster and in greater numbers until you lose.</p>
+          <div class="focus"><strong>What was new for me:</strong> this was the first game I made with audio and projectiles, and the first with node-based enemy movement.</div>
+          <div class="shots">
+            <figure class="shot" data-file="images/tank-1.png">
+              <div class="frame" data-file="images/tank-1.png"><img src="images/tank-1.png" alt="Top-down view of the player's blue tank firing at an enemy tank in level one" onerror="this.closest('.shot').classList.add('missing')"></div>
+              <figcaption>Level 1.</figcaption>
+            </figure>
+            <figure class="shot" data-file="images/tank-3.png">
+              <div class="frame" data-file="images/tank-3.png"><img src="images/tank-3.png" alt="Screenshot of level three and endless wave mode of the tank game" onerror="this.closest('.shot').classList.add('missing')"></div>
+              <figcaption>Level 3 and endless wave mode.</figcaption>
+            </figure>
+          </div>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Designer and programmer</dd></div>
+            <div><dt>Year</dt><dd>First year</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn" href="https://gingychrist.itch.io/" target="_blank" rel="noopener">Play the current build on itch.io</a>
+            <a class="btn ghost" href="https://github.com/Birmingham-City-Uni/game-programming-game-asset-pipeline-weekly-AlexHardy4" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PUZZLE GAME -->
+      <article class="project">
+        <header>
+          <h3>Third-Person 3D Puzzle Game</h3>
+          <span class="tag">3D puzzle · Unreal Engine</span>
+        </header>
+        <div class="body">
+          <p>A third-person 3D puzzle game I made for my game mechanics course in my first year. The focus was on the puzzles and mechanics, so I kept the graphics as the base Unreal Engine design. There are three kinds of puzzle:</p>
+          <ul>
+            <li><strong>Platform puzzles:</strong> reach the goal by crossing platforms.</li>
+            <li><strong>Pressure plate puzzles:</strong> trigger plates to progress.</li>
+            <li><strong>Light puzzle:</strong> switch on every light to open the next door.</li>
+          </ul>
+          <figure class="video">
+            <video controls preload="metadata" playsinline poster="images/puzzle-1.png">
+              <source src="videos/puzzle-game.mp4" type="video/mp4">
+              Your browser can't play this video.
+            </video>
+            <figcaption>Gameplay video of the puzzle game.</figcaption>
+          </figure>
+          <div class="shots">
+            <figure class="shot" data-file="images/puzzle-1.png">
+              <div class="frame" data-file="images/puzzle-1.png"><img src="images/puzzle-1.png" alt="Screenshot of the 3D puzzle game" onerror="this.closest('.shot').classList.add('missing')"></div>
+            </figure>
+            <figure class="shot" data-file="images/puzzle-2.png">
+              <div class="frame" data-file="images/puzzle-2.png"><img src="images/puzzle-2.png" alt="Second screenshot of the 3D puzzle game" onerror="this.closest('.shot').classList.add('missing')"></div>
+            </figure>
+          </div>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Designer and programmer</dd></div>
+            <div><dt>Year</dt><dd>First year, game mechanics course</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- IN PROGRESS GAME -->
+      <article class="project">
+        <header>
+          <h3>Fantasy Turn-Based Combat</h3>
+          <span class="tag">2D fantasy combat · Unity · In progress</span>
+        </header>
+        <div class="body">
+          <p>A 2D fantasy turn-based combat game I am currently working on in Unity. In each fight, a coin flip decides whose turn comes next, so players can't be sure what will happen and have to plan for either outcome.</p>
+          <div class="shots">
+            <figure class="shot" data-file="images/combat-1.png">
+              <div class="frame" data-file="images/combat-1.png"><img src="images/combat-1.png" alt="Screenshot of the 2D turn-based combat game" onerror="this.closest('.shot').classList.add('missing')"></div>
+              <figcaption>Work in progress.</figcaption>
+            </figure>
+          </div>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Game designer</dd></div>
+            <div><dt>Engine</dt><dd>Unity</dd></div>
+          </dl>
+          <!-- When the itch.io page is live, replace this span with:
+               <a class="btn" href="YOUR-ITCH-LINK" target="_blank" rel="noopener">Play on itch.io</a> -->
+          <span class="btn soon" aria-disabled="true">Playable on itch.io: coming soon</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Want to talk about my games or work together? Send me an email.</p>
+    <a class="btn" href="mailto:gingychrist@outlook.com">gingychrist@outlook.com</a>
+    <p class="small">Alex, Game Design, Birmingham City University</p>
+  </div>
+</footer>
+
+</body>
+</html>
