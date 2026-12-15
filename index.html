@@ -79,6 +79,8 @@ section h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1.5rem;color:#fff;te
 
 /* tools */
 .modelling{border-top:1px solid var(--line)}
+.shots.two{grid-template-columns:repeat(2,1fr);align-items:start}
+@media (max-width:640px){.shots.two{grid-template-columns:1fr}}
 .tools{background:var(--panel);border-block:1px solid var(--line)}
 .tools p{max-width:62ch;margin:0 0 2rem}
 .toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
@@ -323,12 +325,12 @@ footer p{margin:0 0 1.5rem;max-width:50ch}
       <h2>3D modelling</h2>
       <article class="project">
         <header>
-          <h3>[Model name]</h3>
+          <h3>Sci-Fi Silo Base</h3>
           <span class="tag">Maya · Substance Painter</span>
         </header>
         <div class="body">
-          <p>A 3D model I created using Maya and Substance Painter. The four images show each stage of the process, from the low poly mesh and the high poly version to texturing in Substance Painter and the final render.</p>
-          <div class="shots">
+          <p>The Sci-Fi Silo Base is a 3D model I created using Maya and Substance Painter. The four images show each stage of the process, from the low poly mesh and the high poly version to texturing in Substance Painter and the final render.</p>
+          <div class="shots two">
             <figure class="shot" data-file="images/model-lowpoly.png">
               <div class="frame" data-file="images/model-lowpoly.png"><img src="images/model-lowpoly.png" alt="Low poly mesh of the model in Maya" onerror="this.closest('.shot').classList.add('missing')"></div>
               <figcaption>Low poly model (Maya).</figcaption>
